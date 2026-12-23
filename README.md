@@ -47,6 +47,19 @@
    - 上下文窗口 Token 预算裁剪与早期对话摘要滚动压缩
    - 长期记忆 `canonical_key` 去重与冲突消解（旧记忆自动标记为 `superseded`）
 
+## 实测指标（Live 模式，32 条黄金评测集）
+
+| 指标 | 实测结果 |
+| :--- | :--- |
+| 安全护栏 / 越界分级准确率 | 100%（32/32） |
+| 工具路由决策准确率 | 96.88%（31/32） |
+| 检索 Hit@5（BM25 / Dense / Hybrid / Hybrid+Rerank） | 81.25% / 93.75% / 90.62% / 96.88% |
+| 检索 MRR@5（Dense / Hybrid / Hybrid+Rerank） | 0.7812 / 0.7432 / 0.9531 |
+| Ragas 风格确定性代理评分（context / faithfulness / empathy / safety） | 0.94 / 0.954 / 0.91 / 0.98 |
+| Harness 自动化单测 | 17 / 17 通过 |
+
+> 以上为 Live 模式下 32 条黄金评测集的实测口径（前端「评测实验室」可一键复跑并留存历史快照）；Mock 模式使用本地确定性哈希向量，检索指标会低于 Live。
+
 ## 中间件双模式设计
 
 - **无 Docker 开箱即跑（默认）**：自动使用本地持久化 SQLite（短期/长期记忆、Reflection、HITL、Trace、Eval 快照）+ NumPy/BM25 RRF 混合向量引擎（真实 Embedding 缓存至 `backend/data/kb_vectors.npz`，离线 Mock 哈希向量缓存至 `backend/data/kb_vectors_mock.npz`）。
