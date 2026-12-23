@@ -1,0 +1,30 @@
+# Core API & Orchestration
+fastapi>=0.115.0
+uvicorn>=0.32.0
+sse-starlette>=2.1.0
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+python-dotenv>=1.0.1
+httpx>=0.27.0
+
+# Multi-Agent Framework
+langgraph>=0.2.0
+langchain-core>=0.3.0
+openai>=1.50.0
+
+# Retrieval & NLP (Local Hybrid Fallback)
+numpy>=1.26.0
+rank-bm25>=0.2.2
+jieba>=0.42.1
+
+# Testing / Harness
+pytest>=8.0.0
+
+# Optional Production Infrastructure (install manually when deploying with Docker):
+#   pip install "redis>=5.2.0" "pymilvus>=2.5.0" "langfuse>=2.50.0,<3"
+# Langfuse forwarding in app/observability/tracer.py targets the v2-style trace/span API,
+# so keep langfuse below 3.x unless the adapter is upgraded.
+# redis>=5.2.0
+# pymilvus>=2.5.0
+# langfuse>=2.50.0,<3
+# ragas>=0.2.0  # Not required: evaluator implements Ragas-style metrics natively
